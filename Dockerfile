@@ -4,11 +4,11 @@ FROM cgr.dev/chainguard/wolfi-base:latest
 # rclone drives every S3 transfer; bash runs the scripts and splits DATABASE_URL. The
 # Shopware base image ships none of these, which is why this sidecar exists.
 COPY --from=shopware/shopware-cli:bin-0.16.7 /shopware-cli /usr/local/bin/shopware-cli
+COPY --from=rclone/rclone:latest /usr/local/bin/rclone /usr/local/bin/rclone
 
 RUN apk add --no-cache \
     bash \
-    libstdc++ \
-    rclone
+    libstdc++
 
 COPY bin/ /var/www/html/bin/
 RUN chmod +x /var/www/html/bin/*.sh
